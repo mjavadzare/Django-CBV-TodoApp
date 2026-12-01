@@ -77,9 +77,7 @@ class WeatherView(APIView):
         )
     )
     def get(self, request, format=None):
-        api_key = config(
-            "openweather_apikey", default="18f933ce846bc85b1007e70e217290fe"
-        )
+        api_key = config("openweather_apikey")
         response = requests.get(
             f"https://api.openweathermap.org/data/2.5/weather?lat=37.474806&lon=57.315210&appid={api_key}"
         )
